@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Check-list matériel – Destinations Queyras</title>
+<meta name="description" content="La liste du matériel à prévoir pour votre séjour de randonnée avec Destinations Queyras.">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Matériel rando">
+<style>
+  :root{
+    --bg:#f5f4f2; --card:#ffffff; --ink:#2b2b2b; --muted:#6f6f6f;
+    --green:#ee7d15; --green-soft:#fdf0e3; --accent:#ee7d15; --line:#e3e1dd;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       background:var(--bg);color:var(--ink);line-height:1.45;-webkit-text-size-adjust:100%}
+  header{background:#fff;border-bottom:3px solid var(--accent);padding:calc(14px + env(safe-area-inset-top)) 20px 14px;
+         display:flex;align-items:center;gap:14px;max-width:none}
+  header img{width:64px;height:auto;flex:none}
+  header .brand{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  header h1{margin:2px 0 0;font-size:1.4rem;font-weight:700;color:var(--ink)}
+  ul.items input:checked + .txt{color:#9a9a9a}
+  main{max-width:640px;margin:0 auto;padding:16px 16px 120px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  .label{font-size:.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 8px}
+  .seg{display:flex;gap:8px;flex-wrap:wrap}
+  .seg button{flex:1 1 0;min-width:120px;border:1.5px solid var(--line);background:#fff;color:var(--ink);
+       border-radius:10px;padding:11px 10px;font-size:.95rem;font-weight:600;cursor:pointer}
+  .seg button small{display:block;font-weight:400;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .seg button[aria-pressed="true"]{border-color:var(--green);background:var(--green-soft)}
+  .opt{display:flex;align-items:flex-start;gap:10px;padding:8px 0;cursor:pointer}
+  .opt input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--green);flex:none}
+  .opt span small{display:block;color:var(--muted);font-size:.82rem}
+  .hidden{display:none !important}
+  .progress{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin-bottom:6px}
+  .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+  .progress p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
+  section.block{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+  section.block h2{margin:0;padding:14px 16px 4px;font-size:1.05rem}
+  section.block .sub{margin:0;padding:0 16px 10px;color:var(--muted);font-size:.85rem}
+  ul.items{list-style:none;margin:0;padding:0}
+  ul.items li{border-top:1px solid var(--line)}
+  ul.items label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;cursor:pointer}
+  ul.items input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--green);flex:none}
+  ul.items .txt small{display:block;color:var(--muted);font-size:.82rem}
+  ul.items input:checked + .txt{color:var(--muted);text-decoration:line-through}
+  li.info .txt{color:var(--muted);font-style:italic}
+  .note{font-size:.88rem;color:var(--muted);padding:0 16px 14px;margin:0}
+  .actions{display:flex;gap:10px;flex-wrap:wrap}
+  .actions button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 14px;
+       font-size:.9rem;cursor:pointer;color:var(--ink)}
+  .tip{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:10px 16px 30px}
+  footer a{color:var(--green)}
+  @media print{
+    header{background:none;color:#000;padding:0 0 8px}
+    .card.choose,.actions,.progress,.tip{display:none}
+    section.block{break-inside:avoid;border:none}
+    ul.items input{accent-color:#000}
+    ul.items input:checked + .txt{text-decoration:none;color:#000}
+    main{padding:0}
+  }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Destinations Queyras">
+  <div>
+    <div class="brand">Destinations Queyras</div>
+    <h1>Mon sac de randonnée</h1>
+  </div>
+</header>
+
+<main>
+  <div class="card choose">
+    <p class="label">Votre séjour</p>
+    <div class="seg" role="group" aria-label="Type de séjour">
+      <button type="button" data-type="gir" aria-pressed="false">Accompagné<small>avec un accompagnateur</small></button>
+      <button type="button" data-type="lib" aria-pressed="false">En liberté<small>en autonomie</small></button>
+    </div>
+
+    <div id="opts-gir" class="hidden" style="margin-top:10px">
+      <label class="opt"><input type="checkbox" data-opt="refuge"><span>Mon séjour comprend des nuits en refuge<small>Ces jours-là, vos bagages ne suivent pas.</small></span></label>
+      <label class="opt"><input type="checkbox" data-opt="debutsaison"><span>Je pars en début ou en fin de saison<small>Quand les matinées sont froides et qu'il peut rester de la neige sur les cols.</small></span></label>
+    </div>
+    <div id="opts-lib" class="hidden" style="margin-top:10px">
+      <label class="opt"><input type="checkbox" data-opt="sansbagages"><span>Je n'ai pas pris l'option transport des bagages<small>Tout doit alors tenir dans votre sac à dos.</small></span></label>
+      <label class="opt"><input type="checkbox" data-opt="debutsaison"><span>Je pars en début ou en fin de saison<small>Quand les matinées sont froides et qu'il peut rester de la neige sur les cols.</small></span></label>
+    </div>
+  </div>
+
+  <div id="intro" class="card">
+    <p style="margin:0">Choisissez votre type de séjour : la liste du matériel à prévoir s'affiche. Cochez au fur et à mesure, vos coches restent enregistrées sur ce téléphone.</p>
+  </div>
+
+  <div id="list" class="hidden">
+    <div class="card preambule">
+      <p style="margin:0">Cette liste est indicative : c'est ce que nous vous conseillons d'emporter, à adapter à vos habitudes. Certains éléments vous paraîtront peut-être superflus en plein été, mais en altitude, le temps change vite et les matinées peuvent être fraîches, même en juillet. Quelques jours avant le départ, regardez la météo du massif et ajustez votre sac en conséquence.</p>
+    </div>
+    <div class="progress">
+      <div class="bar"><i id="barfill"></i></div>
+      <p id="count"></p>
+    </div>
+    <div id="blocks"></div>
+    <div class="card">
+      <div class="actions">
+        <button type="button" id="reset">Tout décocher</button>
+        <button type="button" onclick="window.print()">Imprimer la liste</button>
+      </div>
+      <p class="tip" id="installtip"></p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Une question sur votre équipement ? <a href="mailto:contact@randoqueyras.com">Contactez-nous</a>.
+</footer>
+
+<script>
+/* =========================================================
+   CONTENU DES LISTES
+   Pour modifier la liste : changer le texte entre guillemets.
+   - id : identifiant unique, ne pas changer une fois en ligne
+          (sinon les coches déjà enregistrées de cet objet sont perdues)
+   - when : l'élément ne s'affiche que si l'option est cochée
+            (refuge, sansbagages, debutsaison) ; "!x" = si NON cochée
+   - info : true = ligne d'information, sans case à cocher
+   ========================================================= */
+const LISTS = {
+  gir: [
+    { title: "Votre tenue de marche", items: [
+      { id:"g-chaussures", t:"Chaussures de randonnée imperméables, montantes, semelle Vibram", n:"Déjà portées avant le départ" },
+      { id:"g-chaussettes", t:"Chaussettes de randonnée", n:"Avec une paire de rechange dans le sac" },
+      { id:"g-teeshirt", t:"Tee-shirt respirant" },
+      { id:"g-pantalon", t:"Pantalon ou short de randonnée", n:"Selon la météo et la saison" },
+      { id:"g-casquette", t:"Casquette ou chapeau" }
+    ]},
+    { title: "Sac de jour", sub: "30 à 35 L, avec ceinture ventrale", items: [
+      { id:"g-batons", t:"2 bâtons télescopiques", n:"Conseillés" },
+      { id:"g-gourde", t:"Gourde ou poche à eau", n:"1,5 L minimum" },
+      { id:"g-veste", t:"Veste imperméable et respirante", n:"Type Gore-Tex" },
+      { id:"g-polaire", t:"Polaire" },
+      { id:"g-lunettes", t:"Lunettes de soleil" },
+      { id:"g-tourcou", t:"Tour de cou" },
+      { id:"g-creme", t:"Crème solaire" },
+      { id:"g-frontale", t:"Lampe frontale" },
+      { id:"g-couverts", t:"Gobelet, couteau, fourchette", n:"Le pique-nique est fourni par les hébergements" },
+      { id:"g-encas", t:"Encas pour la route", n:"Fruits secs, barres de céréales, pâte d'amande ou de coing" },
+      { id:"g-papiers", t:"Pochette étanche avec vos papiers", n:"Pièce d'identité ou passeport, carte Vitale, carte européenne d'assurance maladie, carte bancaire, contrat d'assistance" },
+      { id:"g-survie", t:"Couverture de survie" },
+      { id:"g-pharma", t:"Mini-pharmacie", n:"Médicaments personnels, compresses, élastoplaste, désinfectant" },
+      { id:"g-papiertoilette", t:"Papier toilette et sac hermétique pour le redescendre" }
+    ]},
+    { title: "Bagage transporté", sub: "Un seul, sac souple, 8 kg maximum", items: [
+      { id:"g-rechange", t:"Vêtements de rechange pour la semaine" },
+      { id:"g-toilette", t:"Trousse de toilette en formats compacts" },
+      { id:"g-drap", t:"Drap de sac", n:"Obligatoire en gîte et en refuge" },
+      { id:"g-pluie", t:"Pantalon de pluie", n:"Si vous en avez un : inutile d'en acheter" }
+    ]},
+    { title: "En plus les jours sans bagages", sub: "Nuit en refuge : dans votre sac de jour", when:"refuge", items: [
+      { id:"g-r-drap", t:"Drap de sac" },
+      { id:"g-r-change", t:"Un change pour le soir" },
+      { id:"g-r-serviette", t:"Serviette légère" },
+      { id:"g-r-toilette", t:"Mini-trousse de toilette" },
+      { id:"g-r-batterie", t:"Batterie externe", n:"Pas de recharge dans la plupart des refuges" },
+      { id:"g-r-chaussons", t:"Pas besoin de chaussons : le refuge prête sabots ou chaussons", info:true }
+    ]},
+    { title: "Début et fin de saison", when:"debutsaison", items: [
+      { id:"g-gants", t:"Petits gants légers" },
+      { id:"g-cramponnettes", t:"Cramponnettes", n:"Si l'enneigement l'exige : nous vous le disons avant le départ" }
+    ]}
+  ],
+  lib: [
+    { title: "Votre tenue de marche", items: [
+      { id:"l-chaussures", t:"Chaussures de randonnée imperméables, montantes, semelle Vibram", n:"Déjà portées avant le départ" },
+      { id:"l-chaussettes", t:"Chaussettes de randonnée", n:"Avec une paire de rechange dans le sac" },
+      { id:"l-teeshirt", t:"Tee-shirt respirant" },
+      { id:"l-pantalon", t:"Pantalon ou short de randonnée", n:"Selon la météo et la saison" },
+      { id:"l-casquette", t:"Casquette ou chapeau" }
+    ]},
+    { title: "Sac de jour", sub: "30 L minimum, avec ceinture ventrale", subWhen: { sansbagages: "40 L minimum, avec ceinture ventrale" }, items: [
+      { id:"l-batons", t:"2 bâtons télescopiques", n:"Conseillés" },
+      { id:"l-gourde", t:"Gourde ou poche à eau", n:"1,5 L minimum" },
+      { id:"l-veste", t:"Veste imperméable et respirante" },
+      { id:"l-polaire", t:"Polaire" },
+      { id:"l-lunettes", t:"Lunettes de soleil" },
+      { id:"l-tourcou", t:"Tour de cou" },
+      { id:"l-creme", t:"Crème solaire" },
+      { id:"l-telephone", t:"Téléphone chargé", n:"Avec l'application et le parcours téléchargés" },
+      { id:"l-batterie", t:"Batterie externe" },
+      { id:"l-piquenique", t:"Pique-nique", n:"À votre charge ou en option" },
+      { id:"l-couverts", t:"Boîte hermétique, gobelet, couteau, fourchette" },
+      { id:"l-encas", t:"Encas pour la route", n:"Fruits secs, barres de céréales, pâte d'amande ou de coing" },
+      { id:"l-papiers", t:"Pochette étanche avec vos papiers", n:"Pièce d'identité, carte Vitale, carte bancaire, contrat d'assistance" },
+      { id:"l-survie", t:"Couverture de survie" },
+      { id:"l-pharma", t:"Mini-pharmacie", n:"Médicaments personnels, compresses, élastoplaste, désinfectant" },
+      { id:"l-papiertoilette", t:"Papier toilette et sac hermétique pour le redescendre" }
+    ]},
+    { title: "Bagage transporté", sub: "Un seul, sac souple, 8 kg maximum",
+      titleWhen: { sansbagages: "Aussi dans votre sac à dos" },
+      subWhen: { sansbagages: "Sans l'option bagages, tout doit tenir dans votre sac" }, items: [
+      { id:"l-rechange", t:"Quelques vêtements de rechange", n:"Pour une semaine, c'est suffisant" },
+      { id:"l-chaussuressoir", t:"Chaussures légères pour le soir" },
+      { id:"l-toilette", t:"Trousse de toilette en formats compacts" },
+      { id:"l-drap", t:"Drap de sac", n:"Obligatoire en gîte et en refuge" },
+      { id:"l-serviette", t:"Serviette", n:"Sauf en formule hôtel : non fournie en gîte et en refuge" },
+      { id:"l-pluie", t:"Pantalon de pluie", n:"Si vous en avez un : inutile d'en acheter" }
+    ]},
+    { title: "Début et fin de saison", when:"debutsaison", items: [
+      { id:"l-gants", t:"Petits gants légers" },
+      { id:"l-cramponnettes", t:"Cramponnettes", n:"Si l'enneigement l'exige : nous vous le disons avant le départ" }
+    ]}
+  ]
+};
+
+/* ========================================================= */
+const KEY = "dq-checklist-v1";
+let state = { type:null, opts:{}, checked:{} };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) state = Object.assign(state, s); } catch(e){}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+// Le lien peut présélectionner le séjour : ?sejour=gir&refuge=1  ou  ?sejour=lib&bagages=non&debut=1
+const q = new URLSearchParams(location.search);
+if (q.get("sejour") === "gir" || q.get("sejour") === "lib") {
+  state.type = q.get("sejour");
+  state.opts = {
+    refuge: q.get("refuge") === "1",
+    sansbagages: q.get("bagages") === "non",
+    debutsaison: q.get("debut") === "1"
+  };
+  save();
+}
+
+const ok = cond => !cond || (cond[0] === "!" ? !state.opts[cond.slice(1)] : !!state.opts[cond]);
+const pick = (base, alt) => { if (alt) for (const k in alt) if (state.opts[k]) return alt[k]; return base; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.type === state.type));
+  document.getElementById("opts-gir").classList.toggle("hidden", state.type !== "gir");
+  document.getElementById("opts-lib").classList.toggle("hidden", state.type !== "lib");
+  document.querySelectorAll("[data-opt]").forEach(i => i.checked = !!state.opts[i.dataset.opt]);
+  document.getElementById("intro").classList.toggle("hidden", !!state.type);
+  document.getElementById("list").classList.toggle("hidden", !state.type);
+  if (!state.type) return;
+
+  let html = "";
+  LISTS[state.type].forEach(block => {
+    if (!ok(block.when)) return;
+    const items = block.items.filter(it => ok(it.when));
+    if (!items.length) return;
+    html += `<section class="block"><h2>${esc(pick(block.title, block.titleWhen))}</h2>`;
+    const sub = pick(block.sub, block.subWhen);
+    if (sub) html += `<p class="sub">${esc(sub)}</p>`;
+    html += `<ul class="items">`;
+    items.forEach(it => {
+      const note = it.n ? `<small>${esc(it.n)}</small>` : "";
+      if (it.info) {
+        html += `<li class="info"><label><span style="width:22px;flex:none;text-align:center">ℹ️</span><span class="txt">${esc(it.t)}${note}</span></label></li>`;
+      } else {
+        html += `<li><label><input type="checkbox" data-id="${it.id}" ${state.checked[it.id] ? "checked" : ""}><span class="txt">${esc(it.t)}${note}</span></label></li>`;
+      }
+    });
+    html += `</ul></section>`;
+  });
+  document.getElementById("blocks").innerHTML = html;
+  updateCount();
+}
+
+function updateCount(){
+  const boxes = [...document.querySelectorAll("#blocks input[type=checkbox]")];
+  const done = boxes.filter(b => b.checked).length;
+  document.getElementById("barfill").style.width = boxes.length ? (100 * done / boxes.length) + "%" : "0";
+  document.getElementById("count").textContent = done === boxes.length && boxes.length
+    ? "Tout est prêt. Bonne randonnée !"
+    : `${done} sur ${boxes.length} dans le sac`;
+}
+
+document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { state.type = b.dataset.type; save(); render(); }));
+document.querySelectorAll("[data-opt]").forEach(i => i.addEventListener("change", () => { state.opts[i.dataset.opt] = i.checked; save(); render(); }));
+document.getElementById("blocks").addEventListener("change", e => {
+  if (e.target.dataset.id) { state.checked[e.target.dataset.id] = e.target.checked; save(); updateCount(); }
+});
+document.getElementById("reset").addEventListener("click", () => {
+  if (!state.type) return;
+  LISTS[state.type].forEach(b => b.items.forEach(it => delete state.checked[it.id]));
+  save(); render();
+});
+
+// Conseil d'installation sur l'écran d'accueil
+(function(){
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  document.getElementById("installtip").textContent = standalone ? "" :
+    ios ? "Astuce : touchez le bouton Partager puis « Sur l'écran d'accueil » pour retrouver la liste comme une app, même sans réseau."
+        : "Astuce : dans le menu du navigateur, choisissez « Ajouter à l'écran d'accueil » pour retrouver la liste comme une app, même sans réseau.";
+})();
+
+if ("serviceWorker" in navigator && location.protocol === "https:") {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+render();
+</script>
+</body>
+</html>
